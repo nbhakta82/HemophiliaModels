@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hemophilia B gene therapy models</title>
+<meta name="description" content="Gene therapy for severe hemophilia B: two models. Switch between the US model and the global model of low- and middle-income countries.">
+<style>
+:root { --navy:#002856; --accent:#1f6dc9; --text:#1b2a41; --muted:#5d6b82; --border:#c9d1de; --bg:#f4f6fa; --white:#fff;
+  --font:'Open Sans',system-ui,-apple-system,'Segoe UI','Helvetica Neue',Arial,sans-serif; }
+* { box-sizing:border-box; }
+html, body { margin:0; height:100%; }
+body { display:flex; flex-direction:column; font-family:var(--font); color:var(--text); background:var(--bg); }
+header { background:var(--white); border-bottom:3px solid var(--accent); flex:none; }
+.bar { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:16px; padding:6px 20px; }
+.brand { display:flex; flex-direction:column; line-height:1.15; }
+.mark { font-size:18px; font-weight:800; letter-spacing:-.02em; color:var(--navy); }
+.org { font-size:11.5px; color:var(--muted); }
+.seg { display:inline-flex; background:#eef1f6; border-radius:999px; padding:4px; gap:2px; }
+.seg button { display:inline-flex; align-items:center; gap:8px; border:0; background:none; cursor:pointer; font:inherit; font-size:14px; font-weight:700;
+  color:var(--muted); padding:8px 20px; border-radius:999px; transition:background .15s,color .15s; }
+.seg button svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.seg button:hover { color:var(--navy); }
+.seg button[aria-selected=true] { background:var(--white); color:var(--accent); box-shadow:0 1px 3px rgba(0,40,86,.25); }
+.seg button:focus-visible, .link:focus-visible { outline:3px solid #8cc4ff; outline-offset:2px; }
+.pill { display:inline-block; padding:2px 10px; border-radius:999px; background:color-mix(in srgb,var(--accent) 12%,#fff); color:var(--accent); font-size:12px; font-weight:700; }
+.tools { display:flex; gap:8px; align-items:center; justify-content:flex-end; }
+.link { border:1px solid var(--border); background:var(--white); color:var(--navy); font:inherit; font-size:12.5px; font-weight:600; padding:4px 10px;
+  border-radius:6px; cursor:pointer; text-decoration:none; }
+.link:hover { background:var(--bg); }
+main { flex:1; min-height:0; position:relative; display:flex; }
+[role=tabpanel] { flex:1; min-height:0; display:flex; }
+[role=tabpanel][hidden] { display:none; }
+iframe { border:0; width:100%; height:100%; flex:1; background:var(--white); }
+.loading { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; color:var(--muted); background:var(--bg); text-align:center; padding:16px; }
+.loading[hidden] { display:none; }
+.spinner { width:22px; height:22px; border:3px solid var(--border); border-top-color:var(--accent); border-radius:50%; animation:spin .9s linear infinite; }
+@keyframes spin { to { transform:rotate(360deg); } }
+.toast { position:fixed; right:20px; bottom:20px; background:var(--navy); color:#fff; padding:10px 16px; border-radius:8px; font-size:13px; opacity:0; transition:opacity .25s; pointer-events:none; z-index:10; }
+.toast.on { opacity:1; }
+noscript { display:block; padding:16px 24px; }
+noscript a { display:block; margin:8px 0; }
+@media (max-width:860px) {
+  .bar { grid-template-columns:1fr; justify-items:center; gap:4px; padding:6px 10px; }
+  .brand, #own { display:none; }
+  .tools { justify-content:center; }
+  .pill { font-size:11.5px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand"><span class="mark">Hemophilia B</span><span class="org">Gene therapy models</span></div>
+    <div class="seg" role="tablist" aria-label="Choose a model">
+      <button type="button" role="tab" id="tab-us" aria-controls="panel-us" aria-selected="false" tabindex="-1" data-key="us" data-accent="#1f6dc9" data-tagline="The 2020 US cost-effectiveness model for adults, audited and corrected" data-pill="United States" data-label="US model"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span class="name">US model</span></button>
+      <button type="button" role="tab" id="tab-lmic" aria-controls="panel-lmic" aria-selected="false" tabindex="-1" data-key="lmic" data-accent="#D11947" data-tagline="Eight sites in Sri Lanka, Nepal, Peru, Thailand, Vietnam and the Philippines, rebuilt from the TreeAge base cases" data-pill="Low- and middle-income countries" data-label="Global model"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span class="name">Global model</span></button>
+    </div>
+    <div class="tools">
+      <span class="pill" id="pill"></span>
+      <a class="link" id="own" href="us/" target="_blank" rel="noopener">Open on its own page</a>
+      <button type="button" class="link" id="copy">Copy link</button>
+    </div>
+  </div>
+</header>
+<noscript>This page needs JavaScript to switch between the two models. Open either one on its own page: <a href="us/">US model: The 2020 US cost-effectiveness model for adults, audited and corrected</a>. <a href="lmic/">Global model: Eight sites in Sri Lanka, Nepal, Peru, Thailand, Vietnam and the Philippines, rebuilt from the TreeAge base cases</a>.</noscript>
+<main>
+  <div class="loading" id="loading" role="status"><div class="spinner"></div><span id="loading-text">Loading&hellip;</span></div>
+    <section role="tabpanel" id="panel-us" aria-labelledby="tab-us" hidden><iframe title="US model: The 2020 US cost-effectiveness model for adults, audited and corrected" data-src="us/"></iframe></section>
+    <section role="tabpanel" id="panel-lmic" aria-labelledby="tab-lmic" hidden><iframe title="Global model: Eight sites in Sri Lanka, Nepal, Peru, Thailand, Vietnam and the Philippines, rebuilt from the TreeAge base cases" data-src="lmic/"></iframe></section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role=tab]'));
+  var keys = tabs.map(function (t) { return t.dataset.key; });
+  var loading = document.getElementById('loading'), ltext = document.getElementById('loading-text'), timer = null;
+  function parse() {
+    var h = location.hash.slice(1), i = h.indexOf('/');
+    return {key: i < 0 ? h : h.slice(0, i), view: i < 0 ? '' : h.slice(i + 1)};
+  }
+  function watch(f, panelKey) {
+    loading.hidden = false;
+    ltext.textContent = 'Loading\u2026';
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      ltext.textContent = 'This is taking longer than usual. You can open the model on its own page with the button above.';
+    }, 12000);
+    f.addEventListener('load', function done() {
+      f.removeEventListener('load', done);
+      clearTimeout(timer);
+      if (document.getElementById('panel-' + panelKey) && !document.getElementById('panel-' + panelKey).hidden) loading.hidden = true;
+    });
+  }
+  function select(key, view, focus, push) {
+    if (keys.indexOf(key) < 0) { key = keys[0]; view = ''; }
+    tabs.forEach(function (t) {
+      var on = t.dataset.key === key, panel = document.getElementById('panel-' + t.dataset.key), f = panel.querySelector('iframe');
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      panel.hidden = !on;
+      if (on) {
+        var want = f.dataset.src + (view ? '#' + view : '');
+        if (!f.getAttribute('src')) { f.setAttribute('src', want); watch(f, key); }
+        else {
+          loading.hidden = true;
+          if (view && f.getAttribute('src') !== want) f.setAttribute('src', want);
+        }
+        document.getElementById('own').href = want;
+        var pill = document.getElementById('pill');
+        pill.textContent = t.dataset.pill;
+        pill.title = t.dataset.tagline;
+        document.documentElement.style.setProperty('--accent', t.dataset.accent);
+        document.title = t.dataset.label + ' \u00b7 Hemophilia B gene therapy models';
+        if (focus) t.focus();
+      }
+    });
+    var want = '#' + key + (view ? '/' + view : '');
+    if (location.hash !== want) history[push ? 'pushState' : 'replaceState'](null, '', want);
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { select(t.dataset.key, '', false, true); });
+    t.addEventListener('keydown', function (ev) {
+      var j = {ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1}[ev.key];
+      if (j === undefined) return;
+      ev.preventDefault();
+      select(keys[(j + tabs.length) % tabs.length], '', true, true);
+    });
+  });
+  function shareLink() {
+    var key = parse().key, f = document.querySelector('#panel-' + (keys.indexOf(key) < 0 ? keys[0] : key) + ' iframe'), v = '';
+    try { v = f.contentWindow.location.hash.slice(1); } catch (err) { v = parse().view; }
+    return location.href.split('#')[0] + '#' + (keys.indexOf(key) < 0 ? keys[0] : key) + (v ? '/' + v : '');
+  }
+  document.getElementById('copy').addEventListener('click', function () {
+    var toast = document.getElementById('toast');
+    function say(m) { toast.textContent = m; toast.classList.add('on'); setTimeout(function () { toast.classList.remove('on'); }, 2200); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(shareLink()).then(function () { say('Link copied'); }, function () { say('Could not copy. The address bar holds the link.'); });
+    else say('The address bar holds the link.');
+  });
+  window.addEventListener('hashchange', function () { var p = parse(); select(p.key, p.view, false, false); });
+  var p = parse();
+  select(p.key, p.view, false, false);
+})();
+</script>
+</body>
+</html>
